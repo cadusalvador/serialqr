@@ -1,0 +1,46 @@
+// Configurações específicas do Android
+
+apply plugin: "com.android.application"
+
+android {
+    namespace "com.example.serialqr"
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.example.serialqr"
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+        }
+    }
+
+    // Configuração para que o Gradle encontre os arquivos de código na raiz
+    sourceSets {
+        main {
+            manifest.srcFile 'AndroidManifest.xml'
+            java.srcDirs = ['.']
+            res.srcDirs = ['.']
+            assets.srcDirs = ['assets']
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+// Lista de dependências (bibliotecas) que seu app usa
+dependencies {
+    implementation 'com.google.zxing:core:3.5.1'
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.10.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+}

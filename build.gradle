@@ -1,0 +1,22 @@
+// build.gradle (Versão Definitiva)
+
+// Bloco que define onde encontrar os plugins (como o do Android)
+
+// Repositórios para baixar as bibliotecas
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath "com.android.tools.build:gradle:8.0.2"
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
